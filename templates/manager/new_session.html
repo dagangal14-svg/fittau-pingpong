@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>שיבוץ אימון חדש</h1>
+  <form class="stack">
+    <label>1. תאריך <input type="date" name="date" value="{{ day or '' }}" min="{{ today }}" onchange="this.form.submit()" required></label>
+    {% if day %}
+      {% if slots %}
+      <label>2. מועד קבוע פנוי
+        <select name="slot_id" onchange="this.form.submit()">
+          <option value="">בחרו…</option>
+          {% for s in slots %}<option value="{{ s.slot_id }}" {{ 'selected' if slot and slot.slot_id == s.slot_id }}>{{ s.start }} · {{ 'מיוחד' if s.kind == 'special' else 'רגיל' }}</option>{% endfor %}
+        </select></label>
+      {% else %}<p>אין מועדים פנויים בתאריך הזה.</p>{% endif %}
+    {% endif %}
+    {% if slot and slot.kind == 'special' %}
+      <label>3. סוג אימון מיוחד
+        <select name="type_name" onchange="this.form.submit()">
+          <option value="">בחרו…</option>
+          {% for t in types %}<option {{ 'selected' if t.type_name == type_name }}>{{ t.type_name }}</option>{% endfor %}
+        </select></label>
+    {% endif %}
+    <noscript><button>המשך</button></noscript>
+  </form>
+  {% if trainers %}
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="date" value="{{ day }}">
+    <input type="hidden" name="slot_id" value="{{ slot.slot_id }}">
+    <input type="hidden" name="type_name" value="{{ type_name or '' }}">
+    <label>מאמן
+      <select name="trainer_id" required>{% for t in trainers %}<option value="{{ t.id_number }}">{{ t.full_name }}</option>{% endfor %}</select></label>
+    <button>שיבוץ</button>
+  </form>
+  {% endif %}
+  <a href="{{ url_for('manager.schedule', **{'from': day or today}) }}">חזרה ללוח</a>
+</div>
+{% endblock %}

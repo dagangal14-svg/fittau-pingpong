@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}ההרשמות שלי{% endblock %}
+{% block content %}
+<h1>ההרשמות שלי</h1>
+<div class="scroll"><table>
+  <tr><th>תאריך</th><th>שעה</th><th>אימון</th><th>מאמן</th><th>סטטוס</th><th>שולם</th><th></th></tr>
+  {% for r in rows %}
+  <tr>
+    <td>{{ r.starts_at|d }}</td><td>{{ r.starts_at|hm }}</td><td>{{ r.type_name or 'רגיל' }}</td><td>{{ r.trainer }}</td>
+    <td>{% if r.status == 'cancelled' %}בוטלה{% elif r.starts_at <= now %}התקיים{% else %}<span class="badge ok">פעילה</span>{% endif %}</td>
+    <td>{{ r.amount_paid|money }}</td>
+    <td>{% if r.status == 'active' and r.starts_at > now %}
+      <form method="post" action="{{ url_for('trainee.cancel', registration_id=r.registration_id) }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="ghost">ביטול</button>
+      </form>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="7">עוד לא נרשמת לאימונים.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

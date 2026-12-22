@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>אימון בתשלום</h1>
+  <p>ניצלת את 2 האימונים המיוחדים ללא תשלום בחודש הזה.</p>
+  <p>{{ s.type_name }} · {{ s.starts_at|d }} בשעה {{ s.starts_at|hm }}</p>
+  <p class="big">{{ price|money }}</p>
+  <p class="muted">התשלום אינו מוחזר בביטול ההרשמה.</p>
+  <form method="post" action="{{ url_for('trainee.register', slot_id=s.slot_id, day=s.session_date) }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="price" value="{{ price }}">
+    <button>אישור תשלום והרשמה</button> <a href="{{ url_for('trainee.schedule') }}">ביטול</a>
+  </form>
+</div>
+{% endblock %}

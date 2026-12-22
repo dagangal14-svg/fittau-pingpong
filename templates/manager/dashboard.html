@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}דוחות{% endblock %}
+{% block content %}
+<h1>דוחות ניהוליים</h1>
+<div class="cards kpis">
+  {% for label, value in [('מנויים פעילים', k.active), ('מנויים לא פעילים', k.inactive), ('ממתינים לאישור', k.pending),
+      ('הרשמות לאימונים', k.total), ('ביטולי הרשמות', k.cancelled), ('תפוסה ממוצעת', '%.0f%%'|format(k.occupancy)),
+      ('הכנסות ממנויים', k.revenue|money), ('תשלומים נוספים', k.extra|money)] %}
+  <div class="card center"><p class="muted">{{ label }}</p><p class="big">{{ value }}</p></div>
+  {% endfor %}
+</div>
+<div class="card">
+  <h2>הכנסות לפי חודש</h2>
+  <p class="muted"><span class="dot"></span> מנויים &nbsp; <span class="dot alt"></span> אימונים מיוחדים</p>
+  {% for m in k.monthly %}
+  <div class="bar-row"><span>{{ m.month }}</span>
+    <div class="track"><i style="width:{{ (100 * m.subs / top)|float }}%"></i><i class="alt" style="width:{{ (100 * m.extra / top)|float }}%"></i></div>
+    <b>{{ (m.subs + m.extra)|money }}</b></div>
+  {% endfor %}
+</div>
+<h2>דוחות מפורטים</h2>
+<div class="cards">
+  {% for title in titles %}<a class="card link" href="{{ url_for('reports.report', number=loop.index) }}"><h3>{{ loop.index }}. {{ title }}</h3></a>{% endfor %}
+</div>
+{% endblock %}

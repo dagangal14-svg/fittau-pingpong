@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}FITTAU{% endblock %} · פינג-פונג</title>
+  <link rel="icon" href="{{ url_for('static', filename='logo.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+{% set user = current_user() %}
+<header>
+  <a class="brand" href="{{ url_for('index') }}">
+    <img src="{{ url_for('static', filename='logo.svg') }}" alt=""><span>FITTAU</span><small>ping-pong</small>
+  </a>
+  {% if user %}
+  <nav>
+    {% if user.user_type == 'manager' %}
+      <a href="{{ url_for('manager.schedule') }}">לוח אימונים</a>
+      <a href="{{ url_for('manager.members') }}">מתאמנים</a>
+      <a href="{{ url_for('manager.trainers') }}">מאמנים</a>
+      <a href="{{ url_for('manager.types') }}">אימונים מיוחדים</a>
+      <a href="{{ url_for('manager.plans') }}">מחירי מנוי</a>
+      <a href="{{ url_for('reports.dashboard') }}">דוחות</a>
+    {% else %}
+      <a href="{{ url_for('trainee.home') }}">המנוי שלי</a>
+      <a href="{{ url_for('trainee.schedule') }}">לוח אימונים</a>
+      <a href="{{ url_for('trainee.my_registrations') }}">ההרשמות שלי</a>
+    {% endif %}
+  </nav>
+  <form method="post" action="{{ url_for('auth.logout') }}" class="logout">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <span>{{ user.full_name }}</span><button class="ghost">יציאה</button>
+  </form>
+  {% endif %}
+</header>
+<main>
+  {% for category, message in get_flashed_messages(with_categories=true) %}
+    <div class="flash {{ category }}">{{ message }}</div>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+</body>
+</html>

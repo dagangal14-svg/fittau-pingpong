@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>מחירי מסלולי מנוי</h1>
+<p class="muted">שינוי מחיר לא משפיע על תשלומים שכבר בוצעו.</p>
+<div class="cards">
+{% for p in plans %}
+  <form method="post" class="card stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="plan_name" value="{{ p.plan_name }}">
+    <h3>{{ p.plan_name }} ({{ p.duration_months }} חודשים)</h3>
+    <label>מחיר (₪) <input type="number" name="price" min="1" step="0.01" value="{{ p.price }}" required></label>
+    <button>עדכון</button>
+  </form>
+{% endfor %}
+</div>
+{% endblock %}

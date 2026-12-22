@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}מתאמנים{% endblock %}
+{% block content %}
+<h1>מתאמנים</h1>
+{% set labels = {'active': 'פעיל', 'inactive': 'לא פעיל', 'pending': 'ממתין לאישור'} %}
+<div class="tabs">
+  <a href="{{ url_for('manager.members') }}" class="{{ 'on' if not state }}">הכול</a>
+  {% for key, label in labels.items() %}
+  <a href="{{ url_for('manager.members', state=key) }}" class="{{ 'on' if state == key }}">{{ label }} ({{ counts[key] }})</a>
+  {% endfor %}
+</div>
+<form class="inline"><input type="hidden" name="state" value="{{ state }}"><input name="q" value="{{ search }}" placeholder="שם, ת.ז או דוא&quot;ל"><button>חיפוש</button></form>
+<div class="scroll"><table>
+  <tr><th>שם</th><th>ת.ז</th><th>דוא"ל</th><th>טלפון</th><th>נרשם</th><th>הצהרה</th><th>משולם עד</th><th>סטטוס</th><th></th></tr>
+  {% for m in rows %}
+  <tr>
+    <td><a href="{{ url_for('manager.member', trainee_id=m.id_number) }}">{{ m.full_name }}</a></td>
+    <td>{{ m.id_number }}</td><td>{{ m.email }}</td><td>{{ m.phone }}</td><td>{{ m.signup_date|d }}</td>
+    <td>{{ 'כן' if m.health_signed else 'לא' }}</td><td>{{ m.paid_until|d }}</td>
+    <td><span class="badge {{ {'active':'ok','inactive':'bad','pending':''}[m.state] }}">{{ labels[m.state] }}</span></td>
+    <td>{% if m.state == 'pending' %}
+      <form method="post" action="{{ url_for('manager.approve', trainee_id=m.id_number) }}">
+        <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>אישור</button>
+      </form>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="9">לא נמצאו מתאמנים.</td></tr>{% endfor %}
+</table></div>
+{% endblock %}

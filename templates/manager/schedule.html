@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}לוח אימונים{% endblock %}
+{% block content %}
+<h1>לוח אימונים · {{ start|d }} – {{ end|d }}</h1>
+<div class="toolbar">
+  <a class="button" href="{{ url_for('manager.new_session') }}">➕ שיבוץ אימון</a>
+  <a href="{{ url_for('manager.schedule', **{'from': previous}) }}">→ שבועיים קודמים</a>
+  <a href="{{ url_for('manager.schedule') }}">היום</a>
+  <a href="{{ url_for('manager.schedule', **{'from': following}) }}">שבועיים הבאים ←</a>
+  <form class="inline"><input type="date" name="from" value="{{ start }}"><button class="ghost">הצג</button></form>
+</div>
+{% for day, sessions in days.items() %}
+<h2>יום {{ DAY_NAMES[day.isoweekday() % 7 + 1] }} · {{ day|d }}</h2>
+<div class="scroll"><table>
+  <tr><th>שעה</th><th>אימון</th><th>מאמן</th><th>שיבץ</th><th>רשומים</th><th>פנויים</th><th></th></tr>
+  {% for s in sessions %}
+  <tr>
+    <td><bdi dir="ltr">{{ s.starts_at|hm }}–{{ s.ends_at|hm }}</bdi></td>
+    <td>{% if s.type_name %}<span class="badge special">מיוחד</span> {{ s.type_name }} (קושי {{ s.difficulty }}){% else %}רגיל{% endif %}</td>
+    <td>{{ s.trainer }}{% if s.removed_on %} <span class="badge bad">הוסר</span>{% endif %}</td>
+    <td>{{ s.manager }}</td><td>{{ s.taken }}</td><td>{{ [s.capacity - s.taken, 0]|max }}</td>
+    <td>{% if s.starts_at > now %}<a href="{{ url_for('manager.edit_session', slot_id=s.slot_id, day=s.session_date) }}">עריכה</a>{% endif %}</td>
+  </tr>
+  {% endfor %}
+</table></div>
+{% else %}<p class="card">אין אימונים בטווח הזה.</p>{% endfor %}
+{% endblock %}

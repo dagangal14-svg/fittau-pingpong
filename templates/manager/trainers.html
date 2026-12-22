@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}מאמנים{% endblock %}
+{% block content %}
+<h1>מאמנים</h1>
+<details class="card"><summary>➕ הוספת מאמן</summary>
+  <form method="post" class="grid">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>שם מלא <input name="full_name" required></label>
+    <label>תעודת זהות <input name="id_number" pattern="[0-9]{9}" maxlength="9" required></label>
+    <label>טלפון <input type="tel" name="phone" required></label>
+    <label>תאריך לידה <input type="date" name="birth_date" required></label>
+    <fieldset class="wide"><legend>הסמכות</legend>
+      {% for t in types %}<label class="check"><input type="checkbox" name="types" value="{{ t.type_name }}"> {{ t.type_name }}</label>{% endfor %}
+    </fieldset>
+    <button class="wide">הוספה</button>
+  </form>
+</details>
+<div class="cards">
+{% for t in trainers %}
+  <div class="card {{ 'faded' if t.removed_on }}">
+    <h3>{{ t.full_name }}</h3>
+    <p class="muted">ת.ז {{ t.id_number }} · {{ t.phone }} · נולד/ה {{ t.birth_date|d }}</p>
+    {% if t.removed_on %}<span class="badge bad">הוסר ב-{{ t.removed_on|d }}</span>{% endif %}
+    <form method="post" action="{{ url_for('manager.certifications', trainer_id=t.id_number) }}">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+      {% for type in types %}
+      <label class="check"><input type="checkbox" name="types" value="{{ type.type_name }}" {{ 'checked' if type.type_name in certified.get(t.id_number, []) }}> {{ type.type_name }}</label>
+      {% endfor %}
+      <button>שמירת הסמכות</button>
+    </form>
+    {% if not t.removed_on %}
+    <form method="post" action="{{ url_for('manager.remove_trainer', trainer_id=t.id_number) }}" onsubmit="return confirm('להסיר את המאמן מהסטודיו?')">
+      <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button class="ghost">הסרה מהסטודיו</button>
+    </form>
+    {% endif %}
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

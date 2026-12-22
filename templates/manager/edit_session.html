@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>עריכת אימון</h1>
+  <p>{{ s.starts_at|d }} בשעה {{ s.starts_at|hm }} · {{ s.type_name or 'רגיל' }} · {{ s.taken }} נרשמים</p>
+  {% if can_change_type %}
+  <form class="stack">
+    <label>סוג אימון מיוחד
+      <select name="type_name" onchange="this.form.submit()">{% for t in types %}<option {{ 'selected' if t == type_name }}>{{ t }}</option>{% endfor %}</select></label>
+    <noscript><button>המשך</button></noscript>
+  </form>
+  {% elif s.kind == 'special' %}<p class="muted">לא ניתן לשנות את הסוג: יש הרשמות פעילות.</p>{% endif %}
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="type_name" value="{{ type_name or '' }}">
+    <label>מאמן
+      <select name="trainer_id">{% for t in trainers %}<option value="{{ t.id_number }}" {{ 'selected' if t.id_number == s.trainer_id }}>{{ t.full_name }}</option>{% endfor %}</select></label>
+    <button>שמירה</button>
+  </form>
+  <a href="{{ url_for('manager.schedule', **{'from': s.session_date}) }}">חזרה ללוח</a>
+</div>
+{% endblock %}

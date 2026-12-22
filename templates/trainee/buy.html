@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card narrow">
+  <h1>אישור רכישה</h1>
+  <p>מנוי {{ plan.plan_name }}: {{ start|d }} – {{ end|d }}</p>
+  <p class="big">{{ plan.price|money }}</p>
+  <form method="post">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <input type="hidden" name="price" value="{{ plan.price }}">
+    <button>אישור ותשלום</button> <a href="{{ url_for('trainee.home') }}">ביטול</a>
+  </form>
+  <p class="muted">זוהי הדגמה: לא מתבצעת סליקה אמיתית.</p>
+</div>
+{% endblock %}

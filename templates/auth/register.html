@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}הרשמה{% endblock %}
+{% block content %}
+<div class="card">
+  <h1>הרשמה לסטודיו</h1>
+  <form method="post" class="grid">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>שם מלא <input name="full_name" value="{{ form.full_name }}" required></label>
+    <label>תעודת זהות <input name="id_number" value="{{ form.id_number }}" pattern="[0-9]{9}" maxlength="9" required></label>
+    <label>תאריך לידה <input type="date" name="birth_date" value="{{ form.birth_date }}" required></label>
+    <label>טלפון <input type="tel" name="phone" value="{{ form.phone }}" required></label>
+    <label>עיר <input name="city" value="{{ form.city }}" maxlength="50" required></label>
+    <label>רחוב <input name="street" value="{{ form.street }}" maxlength="60" required></label>
+    <label>מספר בית <input name="house_number" value="{{ form.house_number }}" maxlength="10" required></label>
+    <label>דוא"ל <input type="email" name="email" value="{{ form.email }}" maxlength="120" required></label>
+    <label>סיסמה (8 תווים לפחות) <input type="password" name="password" minlength="8" required></label>
+    <label class="check wide"><input type="checkbox" name="health"> אני חותם/ת על הצהרת בריאות: מצבי מאפשר פעילות גופנית (אפשר גם אחר כך)</label>
+    <button class="wide">הרשמה</button>
+  </form>
+</div>
+{% endblock %}

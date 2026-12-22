@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}לוח אימונים{% endblock %}
+{% block content %}
+<h1>לוח אימונים · 14 הימים הקרובים</h1>
+{% for day, sessions in days.items() %}
+  <h2>יום {{ DAY_NAMES[day.isoweekday() % 7 + 1] }} · {{ day|d }}</h2>
+  <div class="cards">
+  {% for s in sessions %}
+    {% set free = s.capacity - s.taken %}
+    <div class="card session {{ s.kind }}">
+      <div class="time"><bdi dir="ltr">{{ s.starts_at|hm }}–{{ s.ends_at|hm }}</bdi></div>
+      <span class="tag">{{ 'מיוחד' if s.kind == 'special' else 'רגיל' }}</span>
+      {% if s.type_name %}<h3>{{ s.type_name }}</h3><p>קושי: {{ '●' * s.difficulty }}{{ '○' * (5 - s.difficulty) }}</p>{% endif %}
+      <p>מאמן/ת: {{ s.trainer }}</p>
+      <p class="{{ 'full' if free <= 0 else '' }}">{{ free if free > 0 else 0 }} מקומות פנויים מתוך {{ s.capacity }}</p>
+      {% if s.my_status == 'active' %}<span class="badge ok">נרשמת</span>
+      {% elif s.my_status == 'cancelled' %}<span class="badge">ביטלת</span>
+      {% elif free <= 0 %}<span class="badge bad">מלא</span>
+      {% else %}
+        <form method="post" action="{{ url_for('trainee.register', slot_id=s.slot_id, day=s.session_date) }}">
+          <input type="hidden" name="csrf" value="{{ csrf_token() }}"><button>הרשמה</button>
+        </form>
+      {% endif %}
+    </div>
+  {% endfor %}
+  </div>
+{% else %}
+  <p class="card">אין כרגע אימונים בחלון ההרשמה.</p>
+{% endfor %}
+{% endblock %}

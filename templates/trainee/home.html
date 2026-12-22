@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}המנוי שלי{% endblock %}
+{% block content %}
+<h1>המנוי שלי</h1>
+<div class="card status {{ 'ok' if status.valid else 'bad' }}">
+  {% if status.valid %}
+    <h2>המנוי בתוקף 🏓</h2>
+    <p>תקופה נוכחית: {{ status.current.start_date|d }} – {{ status.current.end_date|d }} · משולם עד {{ status.paid_until|d }}</p>
+  {% elif not status.approved %}
+    <h2>ההרשמה ממתינה לאישור מנהל</h2><p>אחרי האישור אפשר יהיה לרכוש מנוי.</p>
+  {% else %}
+    <h2>אין מנוי בתוקף</h2>
+    <p>{% if not status.health %}חסרה הצהרת בריאות. {% endif %}{% if not status.current %}אין תשלום שמכסה את התקופה הנוכחית.{% endif %}</p>
+  {% endif %}
+</div>
+
+{% if not status.health %}
+<form method="post" action="{{ url_for('trainee.sign_health') }}" class="card">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <h2>הצהרת בריאות</h2>
+  <label class="check"><input type="checkbox" name="agree" required> אני מצהיר/ה שמצבי הבריאותי מאפשר פעילות גופנית בסטודיו</label>
+  <button>חתימה</button>
+</form>
+{% endif %}
+
+{% if status.approved %}
+<h2>רכישת מנוי</h2>
+<p class="muted">מנוי חדש יתחיל ב-{{ start|d }}.</p>
+<div class="cards">
+  {% for plan in plans %}
+  <div class="card center">
+    <h3>מנוי {{ plan.plan_name }}</h3><p class="big">{{ plan.price|money }}</p>
+    <a class="button" href="{{ url_for('trainee.buy', plan_name=plan.plan_name) }}">לרכישה</a>
+  </div>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if status.purchases %}
+<h2>היסטוריית רכישות</h2>
+<div class="scroll"><table>
+  <tr><th>מסלול</th><th>מועד רכישה</th><th>תחילה</th><th>סיום</th><th>שולם</th></tr>
+  {% for p in status.purchases %}
+  <tr><td>{{ p.plan_name }}</td><td>{{ p.purchased_at|d }}</td><td>{{ p.start_date|d }}</td><td>{{ p.end_date|d }}</td><td>{{ p.amount_paid|money }}</td></tr>
+  {% endfor %}
+</table></div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<a href="{{ url_for('reports.dashboard') }}">→ לכל הדוחות</a>
+<h1>{{ number }}. {{ title }}</h1>
+{% if bars %}
+<div class="card"><h2>{{ value_name }}</h2>
+  {% for label, value, width in bars %}
+  <div class="bar-row"><span>{{ label }}</span><div class="track"><i style="width:{{ width }}%"></i></div><b>{{ value }}</b></div>
+  {% endfor %}
+</div>
+{% endif %}
+<div class="scroll"><table>
+  <tr>{% for c in columns %}<th>{{ c }}</th>{% endfor %}</tr>
+  {% for row in rows %}<tr>{% for v in row %}<td>{{ v }}</td>{% endfor %}</tr>
+  {% else %}<tr><td colspan="{{ columns|length }}">אין נתונים.</td></tr>{% endfor %}
+</table></div>
+<details class="card"><summary>שאילתת ה-SQL</summary><pre dir="ltr">{{ sql }}</pre></details>
+{% endblock %}

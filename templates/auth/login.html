@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}כניסה{% endblock %}
+{% block content %}
+<div class="card narrow">
+  <h1>כניסה לסטודיו</h1>
+  <p class="muted">11 נקודות, שני משחקונים הפרש, ואפס תירוצים.</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>דוא"ל <input type="email" name="email" required autofocus></label>
+    <label>סיסמה <input type="password" name="password" required></label>
+    <button>כניסה</button>
+  </form>
+  <p>חדשים כאן? <a href="{{ url_for('auth.register') }}">הרשמה</a></p>
+</div>
+{% endblock %}

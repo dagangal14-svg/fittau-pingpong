@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ m.full_name }}</h1>
+<div class="card">
+  <p>ת.ז {{ m.id_number }} · נולד/ה {{ m.birth_date|d }} · {{ m.phone }} · {{ m.email }}</p>
+  <p>{{ m.street }} {{ m.house_number }}, {{ m.city }} · נרשם/ה {{ m.signup_date|d }} · הצהרת בריאות: {{ 'כן' if m.health_signed else 'לא' }} · משולם עד {{ m.paid_until|d }}</p>
+</div>
+<h2>רכישות</h2>
+<div class="scroll"><table><tr><th>מסלול</th><th>נרכש</th><th>תחילה</th><th>סיום</th><th>שולם</th></tr>
+  {% for p in purchases %}<tr><td>{{ p.plan_name }}</td><td>{{ p.purchased_at|d }}</td><td>{{ p.start_date|d }}</td><td>{{ p.end_date|d }}</td><td>{{ p.amount_paid|money }}</td></tr>
+  {% else %}<tr><td colspan="5">אין רכישות.</td></tr>{% endfor %}</table></div>
+<h2>הרשמות</h2>
+<div class="scroll"><table><tr><th>תאריך</th><th>שעה</th><th>אימון</th><th>סטטוס</th><th>שולם</th></tr>
+  {% for r in registrations %}<tr><td>{{ r.starts_at|d }}</td><td>{{ r.starts_at|hm }}</td><td>{{ r.type_name or 'רגיל' }}</td><td>{{ 'פעילה' if r.status == 'active' else 'בוטלה' }}</td><td>{{ r.amount_paid|money }}</td></tr>
+  {% else %}<tr><td colspan="5">אין הרשמות.</td></tr>{% endfor %}</table></div>
+{% endblock %}

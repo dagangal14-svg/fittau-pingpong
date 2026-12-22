@@ -1,0 +1,60 @@
+/* FITTAU ping-pong: table green, rubber red, ball orange */
+:root { --green:#0f4c3a; --dark:#0a3328; --red:#d93a3f; --ball:#ffb224; --bg:#f4f6f3; --line:#dfe5df; --muted:#667a70; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:"Segoe UI", Arial, sans-serif; background:var(--bg); color:#17261f; }
+header { display:flex; flex-wrap:wrap; gap:16px; align-items:center; padding:10px 24px; background:var(--green); border-bottom:4px solid #fff; box-shadow:0 4px 0 var(--ball); }
+header a { color:#fff; text-decoration:none; }
+.brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:1.4rem; letter-spacing:2px; }
+.brand img { width:36px; height:36px; }
+.brand small { font-size:.7rem; color:var(--ball); letter-spacing:1px; }
+nav { display:flex; flex-wrap:wrap; gap:18px; flex:1; }
+nav a:hover { color:var(--ball); }
+.logout { display:flex; gap:10px; align-items:center; color:#fff; margin:0; }
+main { max-width:1150px; margin:28px auto; padding:0 16px; }
+h1 { color:var(--dark); margin-top:0; }
+a { color:var(--green); }
+.card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:18px; margin-bottom:16px; box-shadow:0 2px 8px #0f4c3a12; }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(230px, 1fr)); gap:14px; margin-bottom:16px; }
+.cards .card { margin:0; }
+.narrow { max-width:430px; margin-inline:auto; }
+.center { text-align:center; }
+.big { font-size:2rem; font-weight:700; margin:8px 0; color:var(--green); }
+.muted { color:var(--muted); }
+.stack { display:flex; flex-direction:column; gap:12px; margin-bottom:12px; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit, minmax(220px, 1fr)); gap:12px; margin-top:10px; }
+.wide { grid-column:1 / -1; }
+label { display:flex; flex-direction:column; gap:4px; font-size:.92rem; }
+label.check { flex-direction:row; align-items:center; gap:8px; margin:4px 0; }
+input, select { padding:9px; border:1px solid #c3cec6; border-radius:8px; font:inherit; background:#fff; }
+button, .button { background:var(--red); color:#fff; border:0; border-radius:8px; padding:9px 18px; font:inherit; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; }
+button:hover, .button:hover { filter:brightness(1.1); }
+button.ghost { background:#fff; color:var(--red); border:1px solid var(--red); padding:6px 12px; }
+.flash { padding:12px 16px; border-radius:8px; margin-bottom:12px; background:#e8f0ff; }
+.flash.success { background:#dcf5e3; } .flash.error { background:#fde4e4; }
+.status.ok { border-inline-start:6px solid #2c9a5b; } .status.bad { border-inline-start:6px solid var(--red); }
+.session.special { border-top:5px solid var(--ball); } .session.regular { border-top:5px solid var(--green); }
+.time { font-size:1.25rem; font-weight:700; }
+.tag { font-size:.75rem; color:var(--muted); }
+.full { color:var(--red); font-weight:700; }
+.badge { display:inline-block; padding:2px 10px; border-radius:20px; background:#fff1cc; font-size:.82rem; }
+.badge.ok { background:#dcf5e3; } .badge.bad { background:#fde4e4; } .badge.special { background:var(--ball); }
+.faded { opacity:.65; }
+.scroll { overflow-x:auto; margin-bottom:18px; }
+table { width:100%; border-collapse:collapse; background:#fff; border-radius:10px; }
+th { background:var(--green); color:#fff; text-align:start; }
+th, td { padding:9px 10px; border-bottom:1px solid var(--line); text-align:start; }
+td form { margin:0; }
+.tabs, .toolbar { display:flex; flex-wrap:wrap; gap:14px; align-items:center; margin-bottom:14px; }
+.tabs a { padding:6px 14px; border-radius:20px; background:#fff; text-decoration:none; border:1px solid var(--line); }
+.tabs a.on { background:var(--green); color:#fff; }
+.inline { display:flex; gap:8px; margin:0 0 12px; }
+.toolbar .inline { margin:0; }
+summary { cursor:pointer; font-weight:600; }
+fieldset { border:1px solid var(--line); border-radius:8px; }
+.link { text-decoration:none; }
+.bar-row { display:grid; grid-template-columns:160px 1fr 90px; gap:10px; align-items:center; margin:5px 0; font-size:.88rem; }
+.track { display:flex; background:#edf1ed; border-radius:6px; height:16px; overflow:hidden; }
+.track i { background:var(--green); } .track i.alt, .dot.alt { background:var(--ball); }
+.dot { display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--green); }
+pre { overflow-x:auto; text-align:left; font-size:.8rem; }
+@media (max-width:600px) { .bar-row { grid-template-columns:100px 1fr 60px; } header { padding:10px; } }
